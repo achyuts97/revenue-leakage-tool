@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: profit-intelligence
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 2 --timeout 120
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true        # Render auto-generates a secure random value
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      # Uncomment and fill in if you want Supabase usage logging:
+      # - key: SUPABASE_URL
+      #   sync: false              # prompts you to enter value in Render dashboard
+      # - key: SUPABASE_KEY
+      #   sync: false
+    healthCheckPath: /
